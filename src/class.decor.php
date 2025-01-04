@@ -4,9 +4,13 @@ require_once 'function.dejade.php';
 
 class Decor
 {
+    private $blocks = 1;
+    private $cols = 1;
     private $height = 300;
     private $width = 300;
+    private $rows = 1;
     private $size = 24;
+    private $palette = [];
     private $style = 'blocks';
     private $styles = ['blocks', 'lines', 'blobs'];
     private $type = 'png';
@@ -22,7 +26,6 @@ class Decor
         $this->cols = ceil($this->width / $this->size);
         $this->rows = ceil($this->height / $this->size);
         $this->blocks = $this->rows * $this->cols;
-        $this->palette = [];
 
         // Fill the palette with colors.
         $this->populate();
